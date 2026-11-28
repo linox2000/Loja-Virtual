@@ -1,5 +1,7 @@
 import { signInWithGooglePopup, createUserDocumentFromAuth } from "../../utils/firebase.utils";
+import Button from "../../components/button/button.component";
 
+import SignUpForm from "../../components/sign-up-form/sign-up-form.component";
 const SignIn = () => {
   const logGoogleUser = async () => {
     const {user} = await signInWithGooglePopup();
@@ -9,7 +11,8 @@ const SignIn = () => {
   return (
     <div>
       <h1>Sign in Page Google</h1>
-      <button onClick={logGoogleUser}>Sign in With Google Popup</button>
+      <Button onClick={logGoogleUser}>Sign in With Google Popup</Button>
+      <SignUpForm/>
     </div>
   );
 };
