@@ -21,7 +21,6 @@ const SignUpForm = () => {
   const [formField, setFormField] = useState(defaultFormFild);
   const { displayName, email, password, confirmPasswprd } = formField;
 
-  console.log(formField);
 
   const resetFormField = () => {
     setFormField(defaultFormFild);
@@ -95,7 +94,7 @@ const SignUpForm = () => {
           label="Confirm Password"
         />
 
-        <Button buttonType='google' type="submit">Sign up</Button>
+        <Button  type="submit">Sign up</Button>
       </form>
     </div>
   );
