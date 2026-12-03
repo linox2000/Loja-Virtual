@@ -2,7 +2,6 @@ import { Fragment } from "react/jsx-runtime";
 import { useState } from "react";
 
 import {
-  createAuthUserWithEmainAndPassword,
   createUserDocumentFromAuth,
   signInWithGooglePopup,
   signInAuthUserWithEmainAndPassword,
