@@ -20,6 +20,7 @@ const SignInForm = () => {
   const [formField, setFormField] = useState(defaultFormFild);
   const { email, password } = formField;
 
+
   const resetFormField = () => {
     setFormField(defaultFormFild);
   };
@@ -30,19 +31,18 @@ const SignInForm = () => {
   };
 
   const signInWithGoogle = async () => {
-    const { user } = await signInWithGooglePopup();
-    const userDocRef = await createUserDocumentFromAuth(user);
+    await signInWithGooglePopup();
+   
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     try {
-      const response = await signInAuthUserWithEmainAndPassword(
+      const {user} = await signInAuthUserWithEmainAndPassword(
         email,
         password,
       );
-      console.log(response);
       resetFormField();
     } catch (err) {
       switch (err.code) {

@@ -1,5 +1,5 @@
-import { Fragment } from "react/jsx-runtime";
-import { useState } from "react";
+import { useState,useContext } from "react";
+import { UserContext } from "../../context/user-context.component";
 
 import {
   createAuthUserWithEmainAndPassword,
@@ -18,6 +18,8 @@ const defaultFormFild = {
 };
 
 const SignUpForm = () => {
+    const {setCurrentUser}=useContext(UserContext)
+
   const [formField, setFormField] = useState(defaultFormFild);
   const { displayName, email, password, confirmPasswprd } = formField;
 
