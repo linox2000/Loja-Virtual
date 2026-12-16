@@ -1,11 +1,17 @@
 import "./directory-item.styles.scss";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const DirectoryItem = ({ category }) => {
   const { imageUrl, title, large } = category;
-  console.log(large);
+  const navigate = useNavigate();
+
+  const onNavigateHandler = () => navigate(`/shop/${title.toLowerCase()}`);
+
   return (
-    <div className={`directory-item-container ${large ? "large" : ""}`}>
+    <div
+      className={`directory-item-container ${large ? "large" : ""}`}
+      onClick={onNavigateHandler}
+    >
       <div
         className="background-image"
         style={{
@@ -13,9 +19,8 @@ const DirectoryItem = ({ category }) => {
         }}
       />
       <div className="body">
-        <Link to={title}>
-          <h2>{title}</h2>
-        </Link>
+        <h2>{title}</h2>
+
         <p>Shop Now</p>
       </div>
     </div>
